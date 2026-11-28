@@ -3,6 +3,9 @@
 }
 
 :host(*) {
+	position: fixed;
+	inset: auto;
+	width: max-content;
 	margin: 0;
 	padding: 8px;
 	font-size: 16px;
@@ -34,7 +37,7 @@ div {
 	overflow-wrap: anywhere;
 }
 
-:host(:has(> *)) div {
+::slotted(*) {
 	white-space: normal;
 }
 

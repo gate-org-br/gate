@@ -7,7 +7,7 @@
     <parent>
         <groupId>io.github.gate-org-br</groupId>
         <artifactId>gate-parent</artifactId>
-        <version>21.0.0</version>
+        <version>${revision}</version>
         <relativePath>pom.xml</relativePath>
     </parent>
 

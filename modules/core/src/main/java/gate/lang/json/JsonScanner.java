@@ -116,10 +116,23 @@ public final class JsonScanner implements AutoCloseable
 								case 't':
 									c = '\t';
 									break;
+								case 'u':
+									int value = 0;
+									for (int index = 0; index < 4; index++)
+									{
+										c = reader.read();
+										int digit = c <= 0x7F ? Character.digit(c, 16) : -1;
+										if (digit < 0)
+											throw new ConversionException(
+													"Expected four hexadecimal digits in a JSON Unicode escape");
+										value = (value << 4) | digit;
+									}
+									c = value;
+									break;
 								case '"', '/', '\\':
 									break;
 								default:
-									string.append('\\');
+									throw new ConversionException("Invalid JSON escape: \\" + (char) c);
 							}
 						}
 

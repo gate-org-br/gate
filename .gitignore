@@ -16,3 +16,5 @@ target/
 *.iml
 /src/main/resources/META-INF/resources/gate/
 .aider*
+
+.flattened-pom.xml

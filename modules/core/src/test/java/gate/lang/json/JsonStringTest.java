@@ -24,6 +24,30 @@ public class JsonStringTest
 	}
 
 	@Test
+	public void shouldDecodeUnicodeEscapes()
+	{
+		assertEquals("bia@example.com", JsonString.parse("\"bia\\u0040example.com\"").unwrap());
+		assertEquals("ç 😀", JsonString.parse("\"\\u00e7 \\uD83D\\uDE00\"").unwrap());
+		assertEquals("\\u0040", JsonString.parse("\"\\\\u0040\"").unwrap());
+	}
+
+	@Test
+	public void shouldRejectUnknownEscapes()
+	{
+		assertThrows(ConversionException.class, () -> JsonString.parse("\"\\@\""));
+		assertThrows(ConversionException.class, () -> JsonString.parse("\"\\q\""));
+	}
+
+	@Test
+	public void shouldRejectMalformedUnicodeEscapes()
+	{
+		assertThrows(ConversionException.class, () -> JsonString.parse("\"\\u004\""));
+		assertThrows(ConversionException.class, () -> JsonString.parse("\"\\u004"));
+		assertThrows(ConversionException.class, () -> JsonString.parse("\"\\u004x\""));
+		assertThrows(ConversionException.class, () -> JsonString.parse("\"\\u００４０\""));
+	}
+
+	@Test
 	public void shouldRenderDecodeAndUnwrapString()
 	{
 		JsonString string = JsonString.render("42");

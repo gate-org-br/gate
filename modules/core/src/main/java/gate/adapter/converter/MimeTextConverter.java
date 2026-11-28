@@ -21,7 +21,7 @@ public class MimeTextConverter implements Converter
 			throws ConversionException
 	{
 		return !Strings.empty(string)
-				? MimeText.valueOF(string) : null;
+				? MimeText.valueOf(string) : null;
 	}
 
 	@Override

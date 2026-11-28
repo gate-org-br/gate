@@ -1,3 +1,42 @@
-export default class e{#t;#e;#s=new Set;constructor(t,s={childList:!0,subtree:!0,attributes:!0}){this.#t=new MutationObserver(t),this.#e={...s}}has(t){return this.#s.has(t)}listen(t){this.#s.has(t)||(this.#s.add(t),this.#t.observe(t,this.#e))}pause(){this.#t.disconnect()}resume(){this.#s.forEach(t=>{this.#t.observe(t,this.#e)})}}
+export default class MutationListener
+{
+	#observer;
+	#options;
+	#roots = new Set();
 
-//# sourceMappingURL=mutation-listener.js.map
+	constructor(action, options = {
+		childList: true, subtree: true,
+		attributes: true
+	})
+	{
+		this.#observer = new MutationObserver(action);
+		this.#options = { ...options };
+	}
+
+	has(root)
+	{
+		return this.#roots.has(root);
+	}
+
+	listen(root)
+	{
+		if (this.#roots.has(root))
+			return;
+
+		this.#roots.add(root);
+		this.#observer.observe(root, this.#options);
+	}
+
+	pause()
+	{
+		this.#observer.disconnect();
+	}
+
+	resume()
+	{
+		this.#roots.forEach(root =>
+		{
+			this.#observer.observe(root, this.#options);
+		});
+	}
+}

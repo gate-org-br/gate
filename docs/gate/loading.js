@@ -1,7 +1,24 @@
-const d="gate-loading-style",o=`@keyframes loading
+const id = 'gate-loading-style';
+
+const style =
+	`@keyframes loading
 	{
 		0% { width: 0 }
 		100% { width: 100% }
-	}`;document.head.insertAdjacentHTML("beforeend",`<style id='${d}'>${o}</style>`);export default function n(e){if(e?.parentNode?.shadowRoot&&!e.parentNode.shadowRoot.getElementById(d)){const t=document.createElement("style");t.id=d,t.innerHTML=o,e.parentNode.shadowRoot.appendChild(t)}}
+	}`;
 
-//# sourceMappingURL=loading.js.map
+document.head.insertAdjacentHTML('beforeend', `<style id='${id}'>${style}</style>`);
+
+export default function loading(element)
+{
+	if (element?.parentNode?.shadowRoot)
+	{
+		if (!element.parentNode.shadowRoot.getElementById(id))
+		{
+			const styleElement = document.createElement('style');
+			styleElement.id = id;
+			styleElement.innerHTML = style;
+			element.parentNode.shadowRoot.appendChild(styleElement);
+		}
+	}
+}

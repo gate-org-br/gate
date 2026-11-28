@@ -4,6 +4,7 @@ import gate.adapter.jsonConverter.*;
 import gate.lang.json.*;
 import gate.type.DataGrid;
 import gate.type.Form;
+import gate.type.mime.*;
 
 import java.io.File;
 import java.nio.file.Path;
@@ -63,6 +64,15 @@ public class CoreJsonConverterRegistrar implements JsonConverterRegistrar
 
 		registry.put(Form.class, new FormJsonConverter());
 		registry.put(DataGrid.class, new DataGridJsonConverter());
+
+		registry.put(MimeMail.class, new MimeMailJsonConverter());
+		var mime = new MimeJsonConverter();
+		registry.put(Mime.class, mime);
+		registry.put(MimeText.class, mime);
+		registry.put(MimeTextFile.class, mime);
+		registry.put(MimeData.class, mime);
+		registry.put(MimeDataFile.class, mime);
+		registry.put(MimeList.class, mime);
 
 		return registry;
 	}

@@ -88,7 +88,7 @@ public class MimeText implements Mime
 		}
 	}
 
-	public static MimeText valueOF(String string) throws ConversionException
+	public static MimeText valueOf(String string) throws ConversionException
 	{
 		try
 		{
